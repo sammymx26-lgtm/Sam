@@ -1,0 +1,55 @@
+// ===== Mobile nav toggle =====
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+
+navToggle.addEventListener('click', () => {
+  const isOpen = navLinks.classList.toggle('open');
+  navToggle.setAttribute('aria-expanded', String(isOpen));
+});
+
+// Close the mobile menu when a link is tapped
+navLinks.querySelectorAll('a').forEach((link) => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  });
+});
+
+// ===== Booking form =====
+const form = document.getElementById('bookForm');
+const message = document.getElementById('formMessage');
+
+// Prevent picking a date in the past
+const dateInput = document.getElementById('date');
+if (dateInput) {
+  dateInput.min = new Date().toISOString().split('T')[0];
+}
+
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  message.className = 'form-message';
+
+  const name = form.name.value.trim();
+  const email = form.email.value.trim();
+  const service = form.service.value;
+  const date = form.date.value;
+
+  const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+  if (!name || !emailValid || !service || !date) {
+    message.textContent = 'Please fill in your name, a valid email, a service, and a date.';
+    message.classList.add('error');
+    return;
+  }
+
+  const friendlyDate = new Date(date + 'T00:00:00').toLocaleDateString(undefined, {
+    weekday: 'long', month: 'long', day: 'numeric',
+  });
+
+  message.textContent = `Thanks, ${name.split(' ')[0]}! Your ${service} request for ${friendlyDate} is in — we'll confirm by email shortly. ☀️`;
+  message.classList.add('success');
+  form.reset();
+});
+
+// ===== Footer year =====
+document.getElementById('year').textContent = new Date().getFullYear();
