@@ -1,277 +1,493 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Bronze & Glow — a premium tanning salon offering UV beds, spray tans, and skincare. Book your golden glow today." />
-  <title>Bronze &amp; Glow — Premium Tanning Salon</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Solé — a luxury tanning salon. UV beds, custom airbrush spray tans, and skincare. Book your golden glow." />
+<title>Solé — Luxury Tanning Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#14100c; --bg2:#1d1610; --panel:#221a13;
+  --sand:#f8efe3; --cream:#fbe9d4; --ink:#2a1d12; --muted:#9a8979;
+  --gold:#e8b24c; --gold-2:#f6cd72; --bronze:#c97b3c; --sunset:#ff7e5f; --coral:#ff5d73;
+  --line:rgba(232,178,76,.16); --line-light:rgba(0,0,0,.07);
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --radius:22px; --radius-lg:30px; --maxw:1180px;
+  --grad:linear-gradient(120deg,var(--gold) 0%,var(--sunset) 55%,var(--coral) 100%);
+  --shadow:0 40px 90px -40px rgba(0,0,0,.55);
+  --shadow-soft:0 24px 60px -34px rgba(70,35,10,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--sand);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.08;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--gold);color:var(--ink)}
+.container{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 26px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;text-transform:uppercase;letter-spacing:.24em;font-size:.72rem;font-weight:600;color:var(--bronze);margin-bottom:1rem}
+.eyebrow::before{content:"";width:28px;height:1.5px;background:var(--grad);border-radius:2px}
+.section-head{text-align:center;max-width:680px;margin:0 auto 66px}
+.section-head .eyebrow::before{display:none}
+.section-head h2{font-size:clamp(2.2rem,4.6vw,3.3rem);margin-bottom:1.1rem}
+.section-head p{color:var(--muted);font-size:1.08rem}
+
+/* Buttons */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:16px 32px;border-radius:999px;font-family:var(--sans);font-weight:600;font-size:.96rem;cursor:pointer;border:1.5px solid transparent;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background .25s,color .25s}
+.btn:hover{transform:translateY(-3px)}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 18px 40px -14px rgba(255,93,115,.6)}
+.btn-primary:hover{box-shadow:0 26px 52px -16px rgba(255,93,115,.78)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.4);backdrop-filter:blur(6px)}
+.btn-ghost:hover{background:rgba(255,255,255,.2)}
+.btn-outline{background:transparent;color:var(--bronze);border-color:rgba(201,123,60,.5)}
+.btn-outline:hover{background:var(--bronze);color:#fff;border-color:var(--bronze)}
+.btn-block{width:100%}
+
+/* Nav */
+.site-header{position:fixed;top:16px;left:0;right:0;z-index:100;transition:top .3s}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 14px 0 24px;background:rgba(33,26,19,.55);backdrop-filter:blur(20px) saturate(150%);border:1px solid rgba(255,255,255,.1);border-radius:999px;box-shadow:0 20px 50px -24px rgba(0,0,0,.6)}
+.brand{display:flex;align-items:center;gap:11px;font-family:var(--serif);font-size:1.4rem;font-weight:700;color:#fff}
+.brand .mark{width:26px;height:26px;flex:none}
+.nav-links{list-style:none;display:flex;align-items:center;gap:30px}
+.nav-links a{font-size:.93rem;font-weight:500;color:rgba(255,255,255,.78);transition:color .2s}
+.nav-links a:not(.nav-cta):hover{color:#fff}
+.nav-cta{background:var(--grad);color:#fff!important;padding:11px 24px;border-radius:999px;box-shadow:0 14px 30px -12px rgba(255,93,115,.7);transition:transform .2s,box-shadow .2s}
+.nav-cta:hover{transform:translateY(-2px)}
+.nav-toggle{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px}
+.nav-toggle span{width:26px;height:2px;background:#fff;border-radius:2px;transition:.3s}
+
+/* Hero */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;color:#fff;background:var(--bg);overflow:hidden}
+.hero-mesh{position:absolute;inset:0;background:
+  radial-gradient(60% 50% at 78% 18%,rgba(255,206,122,.55),transparent 60%),
+  radial-gradient(50% 50% at 12% 88%,rgba(255,93,115,.4),transparent 60%),
+  radial-gradient(45% 45% at 90% 95%,rgba(201,123,60,.5),transparent 60%),
+  linear-gradient(160deg,#1a120b 0%,#3a2110 55%,#5e2c14 100%)}
+.sun{position:absolute;top:-120px;right:-60px;width:560px;height:560px;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,#fff3d6 0%,var(--gold-2) 22%,var(--sunset) 52%,transparent 70%);
+  filter:blur(2px);opacity:.92;animation:pulse 7s ease-in-out infinite}
+.sun::after{content:"";position:absolute;inset:-40px;border-radius:50%;background:radial-gradient(circle,rgba(255,206,122,.35),transparent 65%);filter:blur(30px)}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.92}50%{transform:scale(1.05);opacity:1}}
+.grain{position:absolute;inset:0;opacity:.5;mix-blend-mode:overlay;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E")}
+.hero-inner{position:relative;z-index:3;padding:120px 26px 90px;max-width:820px}
+.hero-badge{display:inline-flex;align-items:center;gap:9px;padding:9px 17px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px);font-size:.83rem;font-weight:500;margin-bottom:1.8rem}
+.hero-badge .dot{width:8px;height:8px;border-radius:50%;background:#5fe08a;box-shadow:0 0 10px #5fe08a}
+.hero h1{font-size:clamp(3.2rem,8.4vw,6rem);margin-bottom:1.4rem;letter-spacing:-.03em}
+.hero h1 .shine{background:linear-gradient(115deg,var(--gold-2),#fff 48%,var(--gold-2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-style:italic}
+.hero-sub{font-size:1.2rem;max-width:560px;margin-bottom:2.4rem;color:rgba(255,255,255,.86)}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:3.4rem}
+.hero-stats{display:flex;flex-wrap:wrap;align-items:center}
+.hero-stats div{display:flex;flex-direction:column;padding:0 30px}
+.hero-stats div:first-child{padding-left:0}
+.hero-stats div+div{border-left:1px solid rgba(255,255,255,.2)}
+.hero-stats strong{font-family:var(--serif);font-size:2rem;font-weight:600}
+.hero-stats span{font-size:.82rem;color:rgba(255,255,255,.72)}
+.scroll-cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:3;font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.55);display:flex;flex-direction:column;align-items:center;gap:9px}
+.scroll-cue::after{content:"";width:1px;height:36px;background:linear-gradient(rgba(255,255,255,.7),transparent);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%,100%{opacity:.3;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
+
+/* Marquee */
+.strip{background:var(--bg2);color:rgba(248,239,227,.5);padding:24px 0;overflow:hidden;border-top:1px solid rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.05)}
+.strip-track{display:flex;gap:54px;white-space:nowrap;width:max-content;animation:scroll-x 28s linear infinite}
+.strip-track span{font-family:var(--serif);font-size:1.15rem;font-style:italic}
+@keyframes scroll-x{to{transform:translateX(-50%)}}
+
+/* Sections */
+.section{padding:120px 0;position:relative}
+.section-alt{background:linear-gradient(180deg,var(--cream),var(--sand))}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.visible{opacity:1;transform:none}
+.reveal[data-delay="1"]{transition-delay:.09s}
+.reveal[data-delay="2"]{transition-delay:.18s}
+.reveal[data-delay="3"]{transition-delay:.27s}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.sun,.strip-track,.scroll-cue::after{animation:none}}
+
+/* Cards */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.card{position:relative;background:#fff;border-radius:var(--radius);padding:38px 28px;box-shadow:var(--shadow-soft);border:1px solid var(--line-light);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.card:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
+.card:hover::before{transform:scaleX(1)}
+.card .ic{width:62px;height:62px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(135deg,var(--cream),var(--gold-2));margin-bottom:20px}
+.card .ic svg{width:30px;height:30px;stroke:var(--bronze);fill:none;stroke-width:1.6}
+.card h3{font-size:1.3rem;margin-bottom:10px}
+.card p{color:var(--muted);font-size:.95rem}
+
+/* Feature split */
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.feature-art{position:relative;aspect-ratio:1/1;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);background:
+  radial-gradient(circle at 70% 28%,#fff3d6,transparent 42%),
+  linear-gradient(150deg,#2a1810,#7a3a1a 55%,#ff7e5f)}
+.feature-art .ring{position:absolute;border-radius:50%;border:1.5px solid rgba(255,255,255,.18)}
+.feature-art .ring.r1{inset:14%}.feature-art .ring.r2{inset:26%}.feature-art .ring.r3{inset:38%}
+.feature-art .glow{position:absolute;top:24%;right:18%;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#fff6e0,var(--gold-2) 40%,transparent 72%);filter:blur(3px);animation:pulse 6s ease-in-out infinite}
+.feature-art .cap{position:absolute;left:30px;bottom:28px;color:#fff;font-family:var(--serif);font-size:1.5rem;font-style:italic;text-shadow:0 4px 20px rgba(0,0,0,.4)}
+.feature h2{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:1.2rem}
+.feature>div>p{color:var(--muted);margin-bottom:1rem}
+.feature-points{list-style:none;margin-top:1.6rem;display:flex;flex-direction:column;gap:14px}
+.feature-points li{display:flex;gap:13px;align-items:flex-start;font-weight:500}
+.feature-points .chk{width:26px;height:26px;flex:none;display:grid;place-items:center;font-size:.78rem;color:#fff;background:var(--grad);border-radius:50%;margin-top:1px}
+.feature-points small{display:block;font-weight:400;color:var(--muted);font-size:.9rem}
+
+/* Pricing */
+.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;align-items:stretch}
+.price-card{position:relative;background:#fff;border-radius:var(--radius);padding:42px 32px;box-shadow:var(--shadow-soft);border:1px solid var(--line-light);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.price-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.price-card.featured{background:linear-gradient(160deg,#fffdfa,#fff2e0);transform:scale(1.04)}
+.price-card.featured::before{content:"";position:absolute;inset:-1.5px;border-radius:inherit;padding:1.5px;background:var(--grad);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.price-card.featured:hover{transform:scale(1.04) translateY(-6px)}
+.badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--grad);color:#fff;padding:7px 20px;border-radius:999px;font-family:var(--sans);font-size:.73rem;font-weight:600;letter-spacing:.06em;box-shadow:0 12px 24px -8px rgba(255,93,115,.7)}
+.price-card h3{font-size:1.5rem;margin-bottom:14px}
+.price{font-family:var(--serif);font-size:3.2rem;font-weight:600;color:var(--bronze);margin-bottom:22px;line-height:1}
+.price span{font-size:1.4rem;vertical-align:super}
+.price small{font-family:var(--sans);font-size:.95rem;color:var(--muted);font-weight:400}
+.price-card ul{list-style:none;margin-bottom:30px;flex-grow:1}
+.price-card li{position:relative;padding:11px 0 11px 28px;color:var(--muted);font-size:.95rem;border-bottom:1px solid var(--line-light)}
+.price-card li::before{content:"✓";position:absolute;left:0;top:11px;width:19px;height:19px;display:grid;place-items:center;font-size:.7rem;color:#fff;background:var(--grad);border-radius:50%}
+
+/* Gallery (pure CSS scenes) */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:16px}
+.tile{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-soft);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.tile:hover{transform:scale(1.015)}
+.tile .label{position:absolute;left:20px;bottom:18px;z-index:3;color:#fff;font-weight:600;font-size:.92rem;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.tile .scrim{position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,transparent 45%,rgba(30,12,4,.6))}
+.tile .scene{position:absolute;inset:0;z-index:1}
+.t-wide{grid-column:span 2}.t-tall{grid-row:span 2}
+.sky-a{background:linear-gradient(160deg,#ffd98a,#ff7e5f 60%,#ff5d73)}
+.sky-b{background:linear-gradient(160deg,#3a2012,#a8521f 55%,#ff8e5f)}
+.sky-c{background:linear-gradient(160deg,#ffe6b0,#e8b24c 55%,#c97b3c)}
+.sky-d{background:linear-gradient(160deg,#2a1810,#5e2c14 50%,#ff7e5f)}
+.disc{position:absolute;border-radius:50%;background:radial-gradient(circle at 50% 45%,#fff6e0,var(--gold-2) 45%,var(--sunset) 80%);box-shadow:0 0 50px rgba(255,206,122,.7)}
+.s1 .disc{width:120px;height:120px;top:30px;right:34px}
+.s2 .disc{width:80px;height:80px;top:24px;left:28px;background:radial-gradient(circle,#fff,#ffd98a 50%,transparent 75%)}
+.s3 .disc{width:90px;height:90px;bottom:-30px;right:-10px}
+.s4 .disc{width:70px;height:70px;top:30px;right:40px}
+.wave{position:absolute;left:-10%;right:-10%;height:60%;bottom:-12%;border-radius:50% 50% 0 0/70px;background:rgba(20,10,4,.28)}
+.wave.w2{bottom:-22%;background:rgba(20,10,4,.18)}
+.palm{position:absolute;bottom:0;width:4px;height:46%;background:#2a1810;border-radius:3px}
+.palm.p1{left:20%}.palm.p2{left:26%;height:38%}
+.palm::before,.palm::after{content:"";position:absolute;top:-4px;width:34px;height:16px;background:#2a1810;border-radius:0 0 40px 40px}
+.palm::before{left:-32px;transform:rotate(18deg)}.palm::after{left:2px;transform:rotate(-18deg)}
+
+/* Testimonials */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.quote{background:#fff;border-radius:var(--radius);padding:34px 30px;box-shadow:var(--shadow-soft);border:1px solid var(--line-light)}
+.quote .stars{color:var(--gold);letter-spacing:2px;margin-bottom:14px}
+.quote p{font-family:var(--serif);font-size:1.12rem;line-height:1.55;margin-bottom:22px;color:var(--ink)}
+.quote .who{display:flex;align-items:center;gap:13px}
+.quote .av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:600;color:#fff;background:var(--grad)}
+.quote .who small{color:var(--muted)}
+
+/* Booking */
+.book{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:start}
+.book-info h2{font-size:clamp(2rem,3.8vw,2.8rem);margin-bottom:1rem}
+.book-info>p{color:var(--muted);margin-bottom:1.6rem}
+.book-info a{color:var(--bronze);font-weight:600}
+.hours{list-style:none;background:#fff;border-radius:var(--radius);padding:6px 22px;box-shadow:var(--shadow-soft);border:1px solid var(--line-light)}
+.hours li{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line-light);font-size:.95rem}
+.hours li:last-child{border-bottom:none}
+.hours span:first-child{font-weight:600}.hours span:last-child{color:var(--muted)}
+.book-form{background:#fff;border-radius:var(--radius-lg);padding:42px;box-shadow:var(--shadow);border:1px solid var(--line-light)}
+.field{margin-bottom:18px;display:flex;flex-direction:column}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field label{font-size:.84rem;font-weight:600;margin-bottom:8px}
+.field input,.field select,.field textarea{font-family:var(--sans);font-size:.95rem;padding:14px 16px;border:1.5px solid var(--line-light);border-radius:13px;background:var(--sand);color:var(--ink);transition:border-color .2s,box-shadow .2s,background .2s;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:#b9a593}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold);background:#fff;box-shadow:0 0 0 4px rgba(232,178,76,.16)}
+.form-msg{margin-top:14px;font-size:.92rem;font-weight:500;text-align:center;min-height:1.2em}
+.form-msg.success{color:#2e7d32}.form-msg.error{color:#c0392b}
+
+/* Footer */
+.footer{background:var(--bg);color:rgba(248,239,227,.78);padding:80px 0 0;position:relative;overflow:hidden}
+.footer::before{content:"";position:absolute;top:-130px;left:50%;transform:translateX(-50%);width:640px;height:260px;background:radial-gradient(ellipse,rgba(255,126,95,.28),transparent 70%);filter:blur(44px)}
+.footer-inner{position:relative;display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:38px}
+.footer .brand{margin-bottom:16px}
+.footer-brand p{font-size:.93rem;color:rgba(248,239,227,.55);max-width:300px}
+.footer-col h4{font-family:var(--sans);font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:16px;color:var(--gold-2)}
+.footer-col p,.footer-col a{font-size:.93rem;color:rgba(248,239,227,.62);line-height:2}
+.footer-col a:hover{color:var(--gold-2)}
+.footer-bottom{position:relative;margin-top:58px;border-top:1px solid rgba(255,255,255,.1);padding:24px 0;text-align:center;font-size:.85rem;color:rgba(248,239,227,.42)}
+
+@media(max-width:980px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .pricing{grid-template-columns:1fr;max-width:480px;margin:0 auto}
+  .price-card.featured{transform:none}.price-card.featured:hover{transform:translateY(-6px)}
+  .feature,.book{grid-template-columns:1fr;gap:44px}
+  .quotes{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr 1fr}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .t-wide{grid-column:span 2}.t-tall{grid-row:span 1}
+}
+@media(max-width:680px){
+  .nav{padding:0 12px 0 18px}
+  .nav-toggle{display:flex}
+  .nav-links{position:absolute;top:76px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:0;background:rgba(33,26,19,.96);backdrop-filter:blur(18px);padding:12px 22px 22px;border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);display:none}
+  .nav-links.open{display:flex}
+  .nav-links li{width:100%}.nav-links a{display:block;padding:13px 0;width:100%}
+  .nav-cta{display:inline-block;margin-top:8px}
+  .cards{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:150px}
+  .field-row{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr}
+  .hero-stats div{padding:0 18px}
+  .section{padding:84px 0}
+}
+</style>
 </head>
 <body>
-  <!-- Header / Navigation -->
-  <header class="site-header" id="top">
-    <nav class="nav container">
-      <a href="#top" class="brand" aria-label="Bronze and Glow home">
-        <span class="brand-sun" aria-hidden="true"></span>
-        Bronze <em>&amp;</em> Glow
-      </a>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#services">Services</a></li>
-        <li><a href="#pricing">Pricing</a></li>
-        <li><a href="#gallery">Gallery</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#book" class="nav-cta">Book Now</a></li>
-      </ul>
-    </nav>
-  </header>
+<header class="site-header">
+  <nav class="nav container">
+    <a href="#top" class="brand">
+      <svg class="mark" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="7" fill="url(#g)"/><g stroke="url(#g)" stroke-width="2" stroke-linecap="round"><line x1="16" y1="2" x2="16" y2="6"/><line x1="16" y1="26" x2="16" y2="30"/><line x1="2" y1="16" x2="6" y2="16"/><line x1="26" y1="16" x2="30" y2="16"/><line x1="6" y1="6" x2="9" y2="9"/><line x1="23" y1="23" x2="26" y2="26"/><line x1="26" y1="6" x2="23" y2="9"/><line x1="9" y1="23" x2="6" y2="26"/></g><defs><linearGradient id="g" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#f6cd72"/><stop offset="1" stop-color="#ff5d73"/></linearGradient></defs></svg>
+      Solé
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#gallery">Studio</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#book" class="nav-cta">Book Now</a></li>
+    </ul>
+  </nav>
+</header>
 
-  <!-- Hero -->
-  <section class="hero">
-    <div class="hero-bg"></div>
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="container hero-inner">
-      <span class="hero-badge"><span class="dot"></span> Now booking — same-day appointments available</span>
-      <h1>Your Glow,<br /><span class="shine">Perfected.</span></h1>
-      <p class="hero-sub">Premium UV beds, flawless spray tans, and nourishing skincare — all under one warm roof. Walk in pale, strut out golden.</p>
-      <div class="hero-actions">
-        <a href="#book" class="btn btn-primary">Book Your Session →</a>
-        <a href="#pricing" class="btn btn-ghost">View Pricing</a>
-      </div>
-      <div class="hero-stats">
-        <div><strong>12k+</strong><span>Happy glows</span></div>
-        <div><strong>4.9★</strong><span>Average rating</span></div>
-        <div><strong>7 days</strong><span>Open weekly</span></div>
-      </div>
+<section class="hero" id="top">
+  <div class="hero-mesh"></div>
+  <div class="sun"></div>
+  <div class="grain"></div>
+  <div class="container hero-inner">
+    <span class="hero-badge"><span class="dot"></span> Now booking · same-day appointments</span>
+    <h1>Your glow,<br /><span class="shine">perfected.</span></h1>
+    <p class="hero-sub">A luxury tanning studio where every shade is custom-matched to your skin. Premium UV beds, hand-airbrushed bronze, and skincare that keeps you radiant.</p>
+    <div class="hero-actions">
+      <a href="#book" class="btn btn-primary">Book your session →</a>
+      <a href="#pricing" class="btn btn-ghost">View pricing</a>
     </div>
-    <a href="#services" class="scroll-cue">Scroll</a>
-  </section>
-
-  <!-- Marquee strip -->
-  <div class="strip" aria-hidden="true">
-    <div class="strip-track">
-      <span>UV Tanning</span><span>•</span><span>Airbrush Spray</span><span>•</span><span>Vegan &amp; Cruelty-Free</span><span>•</span><span>Skincare</span><span>•</span><span>Certified Technicians</span><span>•</span>
-      <span>UV Tanning</span><span>•</span><span>Airbrush Spray</span><span>•</span><span>Vegan &amp; Cruelty-Free</span><span>•</span><span>Skincare</span><span>•</span><span>Certified Technicians</span><span>•</span>
+    <div class="hero-stats">
+      <div><strong>12k+</strong><span>Happy glows</span></div>
+      <div><strong>4.9★</strong><span>500+ reviews</span></div>
+      <div><strong>7 days</strong><span>Open weekly</span></div>
     </div>
   </div>
+  <a href="#services" class="scroll-cue">Scroll</a>
+</section>
 
-  <!-- Services -->
-  <section class="section" id="services">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">What we offer</p>
-        <h2>Services built around your glow</h2>
-        <p class="section-sub">From a quick top-up to a full pampering ritual, every treatment is tailored to your skin tone and goals.</p>
-      </div>
-      <div class="cards">
-        <article class="card reveal">
-          <div class="card-icon">☀️</div>
-          <h3>UV Tanning Beds</h3>
-          <p>State-of-the-art beds with adjustable intensity for a deep, even, controlled tan. Eye protection always included.</p>
-        </article>
-        <article class="card reveal" data-delay="1">
-          <div class="card-icon">💨</div>
-          <h3>Airbrush Spray Tan</h3>
-          <p>A streak-free, custom-blended bronze applied by hand. Develops in hours, lasts up to 10 days. Zero UV.</p>
-        </article>
-        <article class="card reveal" data-delay="2">
-          <div class="card-icon">🛏️</div>
-          <h3>Automated Spray Booth</h3>
-          <p>Fast, private, full-body coverage in under 60 seconds. Perfect for a last-minute event-ready glow.</p>
-        </article>
-        <article class="card reveal" data-delay="3">
-          <div class="card-icon">✨</div>
-          <h3>Glow &amp; Skincare</h3>
-          <p>Exfoliation, hydration, and tan-extending lotions to keep your color radiant and your skin soft.</p>
-        </article>
-      </div>
+<div class="strip" aria-hidden="true">
+  <div class="strip-track">
+    <span>UV Tanning</span><span>✦</span><span>Custom Airbrush</span><span>✦</span><span>Vegan &amp; Cruelty-Free</span><span>✦</span><span>Skincare Bar</span><span>✦</span><span>Certified Artists</span><span>✦</span>
+    <span>UV Tanning</span><span>✦</span><span>Custom Airbrush</span><span>✦</span><span>Vegan &amp; Cruelty-Free</span><span>✦</span><span>Skincare Bar</span><span>✦</span><span>Certified Artists</span><span>✦</span>
+  </div>
+</div>
+
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">What we offer</p>
+      <h2>Treatments built around your glow</h2>
+      <p>From a five-minute top-up to a full pampering ritual, every service is tailored to your skin tone and your occasion.</p>
     </div>
-  </section>
-
-  <!-- Pricing -->
-  <section class="section section-alt" id="pricing">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Simple, honest pricing</p>
-        <h2>Pick your perfect plan</h2>
-        <p class="section-sub">No contracts, no hidden fees. Cancel or pause your membership anytime.</p>
-      </div>
-      <div class="pricing">
-        <article class="price-card reveal">
-          <h3>Single Session</h3>
-          <p class="price"><span>$</span>25<small>/visit</small></p>
-          <ul>
-            <li>One UV bed or spray session</li>
-            <li>Complimentary eye protection</li>
-            <li>Skin-tone consultation</li>
-            <li>Walk-ins welcome</li>
-          </ul>
-          <a href="#book" class="btn btn-outline">Book a Session</a>
-        </article>
-        <article class="price-card featured reveal" data-delay="1">
-          <span class="badge">Most Popular</span>
-          <h3>Glow Monthly</h3>
-          <p class="price"><span>$</span>79<small>/month</small></p>
-          <ul>
-            <li>Unlimited UV sessions</li>
-            <li>2 spray tans included</li>
-            <li>20% off all skincare</li>
-            <li>Priority booking</li>
-          </ul>
-          <a href="#book" class="btn btn-primary">Start Glowing</a>
-        </article>
-        <article class="price-card reveal" data-delay="2">
-          <h3>Bronze Elite</h3>
-          <p class="price"><span>$</span>129<small>/month</small></p>
-          <ul>
-            <li>Everything in Glow Monthly</li>
-            <li>Unlimited spray tans</li>
-            <li>Free monthly skincare kit</li>
-            <li>Guest pass each month</li>
-          </ul>
-          <a href="#book" class="btn btn-outline">Go Elite</a>
-        </article>
-      </div>
+    <div class="cards">
+      <article class="card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></div>
+        <h3>UV Tanning Beds</h3>
+        <p>State-of-the-art beds with adjustable intensity for a deep, even, controlled tan. Eye protection always included.</p>
+      </article>
+      <article class="card reveal" data-delay="1">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M7 8a5 5 0 0 1 10 0c0 4-2 5-2 8a3 3 0 0 1-6 0c0-3-2-4-2-8Z"/><path d="M12 14v4"/></svg></div>
+        <h3>Custom Airbrush</h3>
+        <p>A streak-free, hand-blended bronze matched to your tone. Develops in hours, lasts up to 10 days. Zero UV.</p>
+      </article>
+      <article class="card reveal" data-delay="2">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg></div>
+        <h3>Express Spray Booth</h3>
+        <p>Private, full-body coverage in under 60 seconds. The perfect last-minute, event-ready glow on demand.</p>
+      </article>
+      <article class="card reveal" data-delay="3">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5 5.5.8-4 3.9 1 5.5L12 16l-5 2.7 1-5.5-4-3.9 5.5-.8Z"/></svg></div>
+        <h3>Glow &amp; Skincare</h3>
+        <p>Exfoliation, hydration, and tan-extending lotions to keep your color radiant and your skin silky soft.</p>
+      </article>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- Gallery -->
-  <section class="section" id="gallery">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">The vibe</p>
-        <h2>Step inside the glow</h2>
-      </div>
-      <div class="gallery reveal">
-        <div class="gallery-item g1" data-label="The bronzing lounge"></div>
-        <div class="gallery-item g2" data-label="Private spray suites"></div>
-        <div class="gallery-item g3" data-label="Skincare bar"></div>
-        <div class="gallery-item g4" data-label="State-of-the-art UV beds"></div>
-        <div class="gallery-item g5" data-label="Golden results"></div>
-        <div class="gallery-item g6" data-label="Relax &amp; unwind"></div>
-      </div>
+<section class="section section-alt">
+  <div class="container feature">
+    <div class="feature-art reveal">
+      <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+      <div class="glow"></div>
+      <span class="cap">Bask in the warmth</span>
     </div>
-  </section>
+    <div class="reveal" data-delay="1">
+      <p class="eyebrow">The Solé difference</p>
+      <h2>A salon that treats your skin like art</h2>
+      <p>We started with one belief: everyone deserves to feel radiant in their own skin. A decade later, thousands of glows later, that mission hasn't changed.</p>
+      <ul class="feature-points">
+        <li><span class="chk">✓</span><span>Certified, friendly artists<small>Trained to match every skin tone and undertone precisely.</small></span></li>
+        <li><span class="chk">✓</span><span>Medical-grade sanitation<small>Every bed and booth sanitized between each guest, every time.</small></span></li>
+        <li><span class="chk">✓</span><span>Vegan, cruelty-free formulas<small>Premium DHA solutions that never go orange or streaky.</small></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-  <!-- About -->
-  <section class="section section-alt" id="about">
-    <div class="container about">
-      <div class="about-text reveal">
-        <p class="eyebrow">Our story</p>
-        <h2>Glowing confidence since 2014</h2>
-        <p>Bronze &amp; Glow started as a single-bed studio with a big belief: everyone deserves to feel radiant in their own skin. A decade later, we're a full-service salon trusted by thousands — but the mission hasn't changed.</p>
-        <p>Our certified technicians take the guesswork out of tanning. We match every treatment to your skin type, keep our equipment sanitized to the highest standard, and never push you past a healthy, beautiful glow.</p>
-        <ul class="about-points">
-          <li>✔ Certified, friendly technicians</li>
-          <li>✔ Medical-grade sanitation</li>
-          <li>✔ Cruelty-free, vegan products</li>
-          <li>✔ Skin-safe, personalized sessions</li>
-        </ul>
-      </div>
-      <div class="about-card reveal" data-delay="1">
+<section class="section" id="pricing">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Simple, honest pricing</p>
+      <h2>Pick your perfect plan</h2>
+      <p>No contracts, no hidden fees. Pause or cancel your membership anytime.</p>
+    </div>
+    <div class="pricing">
+      <article class="price-card reveal">
+        <h3>Single Session</h3>
+        <p class="price"><span>$</span>25<small>/visit</small></p>
+        <ul><li>One UV bed or spray session</li><li>Complimentary eye protection</li><li>Skin-tone consultation</li><li>Walk-ins welcome</li></ul>
+        <a href="#book" class="btn btn-outline">Book a session</a>
+      </article>
+      <article class="price-card featured reveal" data-delay="1">
+        <span class="badge">Most Popular</span>
+        <h3>Glow Monthly</h3>
+        <p class="price"><span>$</span>79<small>/month</small></p>
+        <ul><li>Unlimited UV sessions</li><li>2 custom airbrush tans</li><li>20% off all skincare</li><li>Priority booking</li></ul>
+        <a href="#book" class="btn btn-primary">Start glowing</a>
+      </article>
+      <article class="price-card reveal" data-delay="2">
+        <h3>Bronze Elite</h3>
+        <p class="price"><span>$</span>129<small>/month</small></p>
+        <ul><li>Everything in Glow Monthly</li><li>Unlimited airbrush tans</li><li>Free monthly skincare kit</li><li>One guest pass each month</li></ul>
+        <a href="#book" class="btn btn-outline">Go elite</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="gallery">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">The studio</p>
+      <h2>Step inside the glow</h2>
+    </div>
+    <div class="gallery reveal">
+      <div class="tile t-wide t-tall s1"><div class="scene sky-a"><span class="disc"></span><span class="wave w2"></span><span class="wave"></span></div><div class="scrim"></div><span class="label">The bronzing lounge</span></div>
+      <div class="tile s2"><div class="scene sky-b"><span class="disc"></span></div><div class="scrim"></div><span class="label">Private spray suites</span></div>
+      <div class="tile s3"><div class="scene sky-c"><span class="disc"></span></div><div class="scrim"></div><span class="label">Skincare bar</span></div>
+      <div class="tile t-wide s4"><div class="scene sky-d"><span class="disc"></span><span class="palm p1"></span><span class="palm p2"></span><span class="wave"></span></div><div class="scrim"></div><span class="label">Golden-hour results</span></div>
+      <div class="tile s2"><div class="scene sky-c"><span class="disc"></span></div><div class="scrim"></div><span class="label">Relax &amp; unwind</span></div>
+      <div class="tile s1"><div class="scene sky-a"><span class="disc"></span><span class="wave"></span></div><div class="scrim"></div><span class="label">Sun-kissed glow</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="reviews">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Loved by thousands</p>
+      <h2>Don't take our word for it</h2>
+    </div>
+    <div class="quotes">
+      <article class="quote reveal">
         <div class="stars">★★★★★</div>
-        <blockquote>
-          “I've tried every salon in town and nothing compares. My spray tan looked natural for over a week and the staff actually cared about my skin.”
-        </blockquote>
-        <div class="about-author">
-          <span class="avatar">M</span>
-          <div>
-            <strong>Maya R.</strong>
-            <small>Glow Monthly member</small>
-          </div>
-        </div>
-      </div>
+        <p>“My spray tan looked natural for over a week and the staff actually cared about my skin. Nothing else compares.”</p>
+        <div class="who"><span class="av">M</span><div><strong>Maya R.</strong><br /><small>Glow Monthly member</small></div></div>
+      </article>
+      <article class="quote reveal" data-delay="1">
+        <div class="stars">★★★★★</div>
+        <p>“Walked in pale before a wedding, walked out glowing and confident. The color was flawless in every photo.”</p>
+        <div class="who"><span class="av">J</span><div><strong>Jordan T.</strong><br /><small>Single session</small></div></div>
+      </article>
+      <article class="quote reveal" data-delay="2">
+        <div class="stars">★★★★★</div>
+        <p>“Spotless studio, lovely people, and a tan that never goes orange. I've been a member for two years now.”</p>
+        <div class="who"><span class="av">A</span><div><strong>Alex P.</strong><br /><small>Bronze Elite member</small></div></div>
+      </article>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- Booking -->
-  <section class="section" id="book">
-    <div class="container book">
-      <div class="book-info reveal">
-        <p class="eyebrow">Reserve your spot</p>
-        <h2>Book your session</h2>
-        <p>Fill in a few details and we'll confirm your appointment within the hour. Prefer to talk? Call us at <a href="tel:+15551234567">(555) 123-4567</a>.</p>
-        <ul class="book-hours">
-          <li><span>Mon – Fri</span><span>8:00 AM – 9:00 PM</span></li>
-          <li><span>Saturday</span><span>9:00 AM – 7:00 PM</span></li>
-          <li><span>Sunday</span><span>10:00 AM – 5:00 PM</span></li>
-        </ul>
-      </div>
-      <form class="book-form reveal" data-delay="1" id="bookForm" novalidate>
-        <div class="field">
-          <label for="name">Full name</label>
-          <input type="text" id="name" name="name" placeholder="Alex Sun" required />
-        </div>
-        <div class="field-row">
-          <div class="field">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="you@email.com" required />
-          </div>
-          <div class="field">
-            <label for="phone">Phone</label>
-            <input type="tel" id="phone" name="phone" placeholder="(555) 000-0000" />
-          </div>
-        </div>
-        <div class="field-row">
-          <div class="field">
-            <label for="service">Service</label>
-            <select id="service" name="service" required>
-              <option value="" disabled selected>Choose a service</option>
-              <option>UV Tanning Bed</option>
-              <option>Airbrush Spray Tan</option>
-              <option>Automated Spray Booth</option>
-              <option>Glow &amp; Skincare</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="date">Preferred date</label>
-            <input type="date" id="date" name="date" required />
-          </div>
-        </div>
-        <div class="field">
-          <label for="notes">Notes (optional)</label>
-          <textarea id="notes" name="notes" rows="3" placeholder="Any preferences or questions?"></textarea>
-        </div>
-        <button type="submit" class="btn btn-primary btn-block">Request Booking</button>
-        <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
-      </form>
+<section class="section section-alt" id="book">
+  <div class="container book">
+    <div class="book-info reveal">
+      <p class="eyebrow">Reserve your spot</p>
+      <h2>Book your session</h2>
+      <p>Fill in a few details and we'll confirm your appointment within the hour. Prefer to talk? Call <a href="tel:+15551234567">(555) 123-4567</a>.</p>
+      <ul class="hours">
+        <li><span>Mon – Fri</span><span>8:00 AM – 9:00 PM</span></li>
+        <li><span>Saturday</span><span>9:00 AM – 7:00 PM</span></li>
+        <li><span>Sunday</span><span>10:00 AM – 5:00 PM</span></li>
+      </ul>
     </div>
-  </section>
+    <form class="book-form reveal" data-delay="1" id="bookForm" novalidate>
+      <div class="field"><label for="name">Full name</label><input id="name" name="name" type="text" placeholder="Alex Sun" required /></div>
+      <div class="field-row">
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="you@email.com" required /></div>
+        <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" placeholder="(555) 000-0000" /></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="service">Service</label>
+          <select id="service" name="service" required>
+            <option value="" disabled selected>Choose a service</option>
+            <option>UV Tanning Bed</option><option>Custom Airbrush</option><option>Express Spray Booth</option><option>Glow &amp; Skincare</option>
+          </select>
+        </div>
+        <div class="field"><label for="date">Preferred date</label><input id="date" name="date" type="date" required /></div>
+      </div>
+      <div class="field"><label for="notes">Notes (optional)</label><textarea id="notes" name="notes" rows="3" placeholder="Any preferences or questions?"></textarea></div>
+      <button type="submit" class="btn btn-primary btn-block">Request booking</button>
+      <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <a href="#top" class="brand">
-          <span class="brand-sun" aria-hidden="true"></span>
-          Bronze <em>&amp;</em> Glow
-        </a>
-        <p>Premium tanning &amp; skincare. Your glow, perfected — every season of the year.</p>
-      </div>
-      <div class="footer-col">
-        <h4>Visit</h4>
-        <p>128 Sunset Boulevard<br />Goldcoast, CA 90210</p>
-      </div>
-      <div class="footer-col">
-        <h4>Contact</h4>
-        <p><a href="tel:+15551234567">(555) 123-4567</a><br /><a href="mailto:hello@bronzeandglow.com">hello@bronzeandglow.com</a></p>
-      </div>
-      <div class="footer-col">
-        <h4>Follow</h4>
-        <p><a href="#">Instagram</a><br /><a href="#">TikTok</a><br /><a href="#">Facebook</a></p>
-      </div>
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="#top" class="brand">
+        <svg class="mark" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="7" fill="url(#g2)"/><g stroke="url(#g2)" stroke-width="2" stroke-linecap="round"><line x1="16" y1="2" x2="16" y2="6"/><line x1="16" y1="26" x2="16" y2="30"/><line x1="2" y1="16" x2="6" y2="16"/><line x1="26" y1="16" x2="30" y2="16"/><line x1="6" y1="6" x2="9" y2="9"/><line x1="23" y1="23" x2="26" y2="26"/><line x1="26" y1="6" x2="23" y2="9"/><line x1="9" y1="23" x2="6" y2="26"/></g><defs><linearGradient id="g2" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#f6cd72"/><stop offset="1" stop-color="#ff5d73"/></linearGradient></defs></svg>
+        Solé
+      </a>
+      <p>A luxury tanning studio. Your glow, perfected — every season of the year.</p>
     </div>
-    <div class="footer-bottom">
-      <p>© <span id="year"></span> Bronze &amp; Glow Tanning Salon. All rights reserved.</p>
-    </div>
-  </footer>
+    <div class="footer-col"><h4>Visit</h4><p>128 Sunset Boulevard<br />Goldcoast, CA 90210</p></div>
+    <div class="footer-col"><h4>Contact</h4><p><a href="tel:+15551234567">(555) 123-4567</a><br /><a href="mailto:hello@soletan.com">hello@soletan.com</a></p></div>
+    <div class="footer-col"><h4>Follow</h4><p><a href="#">Instagram</a><br /><a href="#">TikTok</a><br /><a href="#">Facebook</a></p></div>
+  </div>
+  <div class="footer-bottom"><p>© <span id="year"></span> Solé Tanning Studio. All rights reserved.</p></div>
+</footer>
 
-  <script src="script.js"></script>
+<script>
+const navToggle=document.getElementById('navToggle'),navLinks=document.getElementById('navLinks');
+navToggle.addEventListener('click',()=>{const o=navLinks.classList.toggle('open');navToggle.setAttribute('aria-expanded',String(o));});
+navLinks.querySelectorAll('a').forEach(l=>l.addEventListener('click',()=>{navLinks.classList.remove('open');navToggle.setAttribute('aria-expanded','false');}));
+
+const form=document.getElementById('bookForm'),msg=document.getElementById('formMsg'),dateInput=document.getElementById('date');
+if(dateInput)dateInput.min=new Date().toISOString().split('T')[0];
+form.addEventListener('submit',e=>{
+  e.preventDefault();msg.className='form-msg';
+  const name=form.name.value.trim(),email=form.email.value.trim(),service=form.service.value,date=form.date.value;
+  const ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  if(!name||!ok||!service||!date){msg.textContent='Please add your name, a valid email, a service, and a date.';msg.classList.add('error');return;}
+  const fd=new Date(date+'T00:00:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+  msg.textContent=`Thanks, ${name.split(' ')[0]}! Your ${service} request for ${fd} is in — we'll confirm by email shortly. ☀️`;
+  msg.classList.add('success');form.reset();
+});
+
+const rev=document.querySelectorAll('.reveal');
+if('IntersectionObserver'in window&&rev.length){
+  const io=new IntersectionObserver((es,o)=>{es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('visible');o.unobserve(en.target);}});},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  rev.forEach(el=>io.observe(el));
+}else rev.forEach(el=>el.classList.add('visible'));
+
+const header=document.querySelector('.site-header');
+addEventListener('scroll',()=>{header.style.top=scrollY>40?'8px':'16px';},{passive:true});
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
 </body>
 </html>
