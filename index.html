@@ -33,13 +33,15 @@
 
   <!-- Hero -->
   <section class="hero">
-    <div class="hero-overlay"></div>
+    <div class="hero-bg"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
     <div class="container hero-inner">
-      <p class="eyebrow">Sun-kissed, every season</p>
-      <h1>Your Glow,<br />Perfected.</h1>
+      <span class="hero-badge"><span class="dot"></span> Now booking — same-day appointments available</span>
+      <h1>Your Glow,<br /><span class="shine">Perfected.</span></h1>
       <p class="hero-sub">Premium UV beds, flawless spray tans, and nourishing skincare — all under one warm roof. Walk in pale, strut out golden.</p>
       <div class="hero-actions">
-        <a href="#book" class="btn btn-primary">Book Your Session</a>
+        <a href="#book" class="btn btn-primary">Book Your Session →</a>
         <a href="#pricing" class="btn btn-ghost">View Pricing</a>
       </div>
       <div class="hero-stats">
@@ -48,7 +50,16 @@
         <div><strong>7 days</strong><span>Open weekly</span></div>
       </div>
     </div>
+    <a href="#services" class="scroll-cue">Scroll</a>
   </section>
+
+  <!-- Marquee strip -->
+  <div class="strip" aria-hidden="true">
+    <div class="strip-track">
+      <span>UV Tanning</span><span>•</span><span>Airbrush Spray</span><span>•</span><span>Vegan &amp; Cruelty-Free</span><span>•</span><span>Skincare</span><span>•</span><span>Certified Technicians</span><span>•</span>
+      <span>UV Tanning</span><span>•</span><span>Airbrush Spray</span><span>•</span><span>Vegan &amp; Cruelty-Free</span><span>•</span><span>Skincare</span><span>•</span><span>Certified Technicians</span><span>•</span>
+    </div>
+  </div>
 
   <!-- Services -->
   <section class="section" id="services">
@@ -59,22 +70,22 @@
         <p class="section-sub">From a quick top-up to a full pampering ritual, every treatment is tailored to your skin tone and goals.</p>
       </div>
       <div class="cards">
-        <article class="card">
+        <article class="card reveal">
           <div class="card-icon">☀️</div>
           <h3>UV Tanning Beds</h3>
           <p>State-of-the-art beds with adjustable intensity for a deep, even, controlled tan. Eye protection always included.</p>
         </article>
-        <article class="card">
+        <article class="card reveal" data-delay="1">
           <div class="card-icon">💨</div>
           <h3>Airbrush Spray Tan</h3>
           <p>A streak-free, custom-blended bronze applied by hand. Develops in hours, lasts up to 10 days. Zero UV.</p>
         </article>
-        <article class="card">
+        <article class="card reveal" data-delay="2">
           <div class="card-icon">🛏️</div>
           <h3>Automated Spray Booth</h3>
           <p>Fast, private, full-body coverage in under 60 seconds. Perfect for a last-minute event-ready glow.</p>
         </article>
-        <article class="card">
+        <article class="card reveal" data-delay="3">
           <div class="card-icon">✨</div>
           <h3>Glow &amp; Skincare</h3>
           <p>Exfoliation, hydration, and tan-extending lotions to keep your color radiant and your skin soft.</p>
@@ -92,7 +103,7 @@
         <p class="section-sub">No contracts, no hidden fees. Cancel or pause your membership anytime.</p>
       </div>
       <div class="pricing">
-        <article class="price-card">
+        <article class="price-card reveal">
           <h3>Single Session</h3>
           <p class="price"><span>$</span>25<small>/visit</small></p>
           <ul>
@@ -103,7 +114,7 @@
           </ul>
           <a href="#book" class="btn btn-outline">Book a Session</a>
         </article>
-        <article class="price-card featured">
+        <article class="price-card featured reveal" data-delay="1">
           <span class="badge">Most Popular</span>
           <h3>Glow Monthly</h3>
           <p class="price"><span>$</span>79<small>/month</small></p>
@@ -115,7 +126,7 @@
           </ul>
           <a href="#book" class="btn btn-primary">Start Glowing</a>
         </article>
-        <article class="price-card">
+        <article class="price-card reveal" data-delay="2">
           <h3>Bronze Elite</h3>
           <p class="price"><span>$</span>129<small>/month</small></p>
           <ul>
@@ -137,13 +148,13 @@
         <p class="eyebrow">The vibe</p>
         <h2>Step inside the glow</h2>
       </div>
-      <div class="gallery">
-        <div class="gallery-item g1"></div>
-        <div class="gallery-item g2"></div>
-        <div class="gallery-item g3"></div>
-        <div class="gallery-item g4"></div>
-        <div class="gallery-item g5"></div>
-        <div class="gallery-item g6"></div>
+      <div class="gallery reveal">
+        <div class="gallery-item g1" data-label="The bronzing lounge"></div>
+        <div class="gallery-item g2" data-label="Private spray suites"></div>
+        <div class="gallery-item g3" data-label="Skincare bar"></div>
+        <div class="gallery-item g4" data-label="State-of-the-art UV beds"></div>
+        <div class="gallery-item g5" data-label="Golden results"></div>
+        <div class="gallery-item g6" data-label="Relax &amp; unwind"></div>
       </div>
     </div>
   </section>
@@ -151,7 +162,7 @@
   <!-- About -->
   <section class="section section-alt" id="about">
     <div class="container about">
-      <div class="about-text">
+      <div class="about-text reveal">
         <p class="eyebrow">Our story</p>
         <h2>Glowing confidence since 2014</h2>
         <p>Bronze &amp; Glow started as a single-bed studio with a big belief: everyone deserves to feel radiant in their own skin. A decade later, we're a full-service salon trusted by thousands — but the mission hasn't changed.</p>
@@ -163,7 +174,8 @@
           <li>✔ Skin-safe, personalized sessions</li>
         </ul>
       </div>
-      <div class="about-card">
+      <div class="about-card reveal" data-delay="1">
+        <div class="stars">★★★★★</div>
         <blockquote>
           “I've tried every salon in town and nothing compares. My spray tan looked natural for over a week and the staff actually cared about my skin.”
         </blockquote>
@@ -181,7 +193,7 @@
   <!-- Booking -->
   <section class="section" id="book">
     <div class="container book">
-      <div class="book-info">
+      <div class="book-info reveal">
         <p class="eyebrow">Reserve your spot</p>
         <h2>Book your session</h2>
         <p>Fill in a few details and we'll confirm your appointment within the hour. Prefer to talk? Call us at <a href="tel:+15551234567">(555) 123-4567</a>.</p>
@@ -191,7 +203,7 @@
           <li><span>Sunday</span><span>10:00 AM – 5:00 PM</span></li>
         </ul>
       </div>
-      <form class="book-form" id="bookForm" novalidate>
+      <form class="book-form reveal" data-delay="1" id="bookForm" novalidate>
         <div class="field">
           <label for="name">Full name</label>
           <input type="text" id="name" name="name" placeholder="Alex Sun" required />

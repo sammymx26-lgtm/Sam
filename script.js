@@ -51,5 +51,27 @@ form.addEventListener('submit', (e) => {
   form.reset();
 });
 
+// ===== Scroll reveal =====
+const revealEls = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window && revealEls.length) {
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach((el) => observer.observe(el));
+} else {
+  revealEls.forEach((el) => el.classList.add('visible'));
+}
+
+// ===== Shrink nav on scroll =====
+const header = document.querySelector('.site-header');
+window.addEventListener('scroll', () => {
+  header.style.top = window.scrollY > 40 ? '8px' : '16px';
+}, { passive: true });
+
 // ===== Footer year =====
 document.getElementById('year').textContent = new Date().getFullYear();
