@@ -4,6 +4,13 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="description" content="Solé — a luxury tanning salon. UV beds, custom airbrush spray tans, and skincare. Book your golden glow." />
+<meta name="theme-color" content="#ff7e5f" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Solé — Luxury Tanning Studio" />
+<meta property="og:description" content="Premium UV beds, custom airbrush tans, and skincare. Your glow, perfected — book your session today." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Solé — Luxury Tanning Studio" />
+<meta name="twitter:description" content="Premium UV beds, custom airbrush tans, and skincare. Your glow, perfected." />
 <title>Solé — Luxury Tanning Studio</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32'%3E%3Cstop stop-color='%23f6cd72'/%3E%3Cstop offset='1' stop-color='%23ff5d73'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='8' fill='url(%23g)'/%3E%3Cg stroke='url(%23g)' stroke-width='2.4' stroke-linecap='round'%3E%3Cline x1='16' y1='1' x2='16' y2='5'/%3E%3Cline x1='16' y1='27' x2='16' y2='31'/%3E%3Cline x1='1' y1='16' x2='5' y2='16'/%3E%3Cline x1='27' y1='16' x2='31' y2='16'/%3E%3Cline x1='5' y1='5' x2='8' y2='8'/%3E%3Cline x1='24' y1='24' x2='27' y2='27'/%3E%3Cline x1='27' y1='5' x2='24' y2='8'/%3E%3Cline x1='8' y1='24' x2='5' y2='27'/%3E%3C/g%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -564,13 +571,16 @@ navLinks.querySelectorAll('a').forEach(l=>l.addEventListener('click',()=>{navLin
 
 const form=document.getElementById('bookForm'),msg=document.getElementById('formMsg'),dateInput=document.getElementById('date');
 if(dateInput)dateInput.min=new Date().toISOString().split('T')[0];
+const SALON_EMAIL='hello@soletan.com'; // ← change to your salon's inbox
 form.addEventListener('submit',e=>{
   e.preventDefault();msg.className='form-msg';
-  const name=form.name.value.trim(),email=form.email.value.trim(),service=form.service.value,date=form.date.value;
+  const name=form.name.value.trim(),email=form.email.value.trim(),phone=form.phone.value.trim(),service=form.service.value,date=form.date.value,notes=form.notes.value.trim();
   const ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   if(!name||!ok||!service||!date){msg.textContent='Please add your name, a valid email, a service, and a date.';msg.classList.add('error');return;}
   const fd=new Date(date+'T00:00:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
-  msg.textContent=`Thanks, ${name.split(' ')[0]}! Your ${service} request for ${fd} is in — we'll confirm by email shortly. ☀️`;
+  const body=`Hi Solé,%0D%0A%0D%0AI'd like to book a session.%0D%0A%0D%0AName: ${encodeURIComponent(name)}%0D%0AEmail: ${encodeURIComponent(email)}%0D%0APhone: ${encodeURIComponent(phone||'—')}%0D%0AService: ${encodeURIComponent(service)}%0D%0APreferred date: ${encodeURIComponent(fd)}%0D%0ANotes: ${encodeURIComponent(notes||'—')}%0D%0A%0D%0AThank you!`;
+  window.location.href=`mailto:${SALON_EMAIL}?subject=${encodeURIComponent('Booking request — '+service)}&body=${body}`;
+  msg.textContent=`Thanks, ${name.split(' ')[0]}! Your email app is opening with your ${service} request for ${fd} — just hit send and we'll confirm shortly. ☀️`;
   msg.classList.add('success');form.reset();
 });
 
@@ -594,8 +604,11 @@ document.querySelectorAll('.faq-item').forEach(item=>{
 const nlForm=document.getElementById('nlForm'),nlMsg=document.getElementById('nlMsg'),nlEmail=document.getElementById('nlEmail');
 nlForm.addEventListener('submit',e=>{
   e.preventDefault();
-  if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(nlEmail.value.trim())){nlMsg.textContent="You're in! Check your inbox for 15% off. ☀️";nlForm.reset();}
-  else nlMsg.textContent='Please enter a valid email address.';
+  const v=nlEmail.value.trim();
+  if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){
+    window.location.href=`mailto:${SALON_EMAIL}?subject=${encodeURIComponent('Newsletter signup')}&body=${encodeURIComponent('Please add me to the Solé list for offers and 15% off my first visit.\n\nEmail: '+v)}`;
+    nlMsg.textContent="You're in! Your email app is opening to confirm — hit send for 15% off. ☀️";nlForm.reset();
+  } else nlMsg.textContent='Please enter a valid email address.';
 });
 
 // Back to top + active nav
