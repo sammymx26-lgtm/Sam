@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
+<script>document.documentElement.className='js';</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="description" content="Solé — a luxury tanning salon. UV beds, custom airbrush spray tans, and skincare. Book your golden glow." />
 <meta name="theme-color" content="#ff7e5f" />
@@ -66,6 +67,7 @@ a{color:inherit;text-decoration:none}
 .nav-cta:hover{transform:translateY(-2px)}
 .nav-toggle{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px}
 .nav-toggle span{width:26px;height:2px;background:#fff;border-radius:2px;transition:.3s}
+.nav-check{display:none}
 
 /* Hero */
 .hero{position:relative;min-height:100vh;display:flex;align-items:center;color:#fff;background:var(--bg);overflow:hidden}
@@ -109,12 +111,13 @@ a{color:inherit;text-decoration:none}
 .section-alt{background:linear-gradient(180deg,var(--cream),var(--sand))}
 
 /* Reveal */
-.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
-.reveal.visible{opacity:1;transform:none}
+.reveal{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .reveal{opacity:0;transform:translateY(30px)}
+.js .reveal.visible{opacity:1;transform:none}
 .reveal[data-delay="1"]{transition-delay:.09s}
 .reveal[data-delay="2"]{transition-delay:.18s}
 .reveal[data-delay="3"]{transition-delay:.27s}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.sun,.strip-track,.scroll-cue::after{animation:none}}
+@media(prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none}.sun,.strip-track,.scroll-cue::after{animation:none}}
 
 /* Cards */
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
@@ -233,14 +236,14 @@ a{color:inherit;text-decoration:none}
 /* FAQ */
 .faq{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
 .faq-item{background:#fff;border:1px solid var(--line-light);border-radius:16px;box-shadow:var(--shadow-soft);overflow:hidden}
-.faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 26px;background:none;border:none;cursor:pointer;font-family:var(--serif);font-size:1.12rem;font-weight:600;color:var(--ink);text-align:left}
+.faq-q{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 26px;cursor:pointer;font-family:var(--serif);font-size:1.12rem;font-weight:600;color:var(--ink)}
+.faq-q::-webkit-details-marker{display:none}
 .faq-q .pl{position:relative;width:18px;height:18px;flex:none}
 .faq-q .pl::before,.faq-q .pl::after{content:"";position:absolute;background:var(--bronze);border-radius:2px;transition:transform .3s}
 .faq-q .pl::before{top:8px;left:0;width:18px;height:2px}
 .faq-q .pl::after{top:0;left:8px;width:2px;height:18px}
-.faq-item.open .pl::after{transform:scaleY(0)}
-.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
-.faq-a p{padding:0 26px 22px;color:var(--muted);font-size:.97rem}
+.faq-item[open] .pl::after{transform:scaleY(0)}
+.faq-a p{padding:2px 26px 22px;color:var(--muted);font-size:.97rem}
 
 /* Newsletter */
 .newsletter{position:relative;background:linear-gradient(135deg,var(--bronze),var(--sunset) 55%,var(--coral));border-radius:var(--radius-lg);padding:56px 48px;color:#fff;overflow:hidden;box-shadow:var(--shadow)}
@@ -277,7 +280,7 @@ a{color:inherit;text-decoration:none}
   .nav{padding:0 12px 0 18px}
   .nav-toggle{display:flex}
   .nav-links{position:absolute;top:76px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:0;background:rgba(33,26,19,.96);backdrop-filter:blur(18px);padding:12px 22px 22px;border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);display:none}
-  .nav-links.open{display:flex}
+  .nav-check:checked~.nav-links{display:flex}
   .nav-links li{width:100%}.nav-links a{display:block;padding:13px 0;width:100%}
   .nav-cta{display:inline-block;margin-top:8px}
   .cards{grid-template-columns:1fr}
@@ -296,7 +299,8 @@ a{color:inherit;text-decoration:none}
       <svg class="mark" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="7" fill="url(#g)"/><g stroke="url(#g)" stroke-width="2" stroke-linecap="round"><line x1="16" y1="2" x2="16" y2="6"/><line x1="16" y1="26" x2="16" y2="30"/><line x1="2" y1="16" x2="6" y2="16"/><line x1="26" y1="16" x2="30" y2="16"/><line x1="6" y1="6" x2="9" y2="9"/><line x1="23" y1="23" x2="26" y2="26"/><line x1="26" y1="6" x2="23" y2="9"/><line x1="9" y1="23" x2="6" y2="26"/></g><defs><linearGradient id="g" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#f6cd72"/><stop offset="1" stop-color="#ff5d73"/></linearGradient></defs></svg>
       Solé
     </a>
-    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <input type="checkbox" id="navCheck" class="nav-check" hidden />
+    <label for="navCheck" class="nav-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></label>
     <ul class="nav-links" id="navLinks">
       <li><a href="#services">Services</a></li>
       <li><a href="#pricing">Pricing</a></li>
@@ -483,11 +487,11 @@ a{color:inherit;text-decoration:none}
       <h2>Frequently asked questions</h2>
     </div>
     <div class="faq reveal">
-      <div class="faq-item"><button class="faq-q">How should I prep for a spray tan?<span class="pl"></span></button><div class="faq-a"><p>Exfoliate and shave 24 hours before, skip lotion and deodorant on the day, and wear loose, dark clothing. We'll walk you through everything when you arrive.</p></div></div>
-      <div class="faq-item"><button class="faq-q">How long does a tan last?<span class="pl"></span></button><div class="faq-a"><p>A custom airbrush tan lasts 7–10 days with proper aftercare. UV tans build gradually and last as long as you maintain regular sessions. We'll recommend a schedule for your skin.</p></div></div>
-      <div class="faq-item"><button class="faq-q">Is tanning safe for my skin type?<span class="pl"></span></button><div class="faq-a"><p>Absolutely. Every session starts with a skin-tone consultation, and our airbrush options are 100% UV-free. Our artists tailor intensity and formula to keep results healthy and natural.</p></div></div>
-      <div class="faq-item"><button class="faq-q">Do you offer memberships?<span class="pl"></span></button><div class="faq-a"><p>Yes — our Glow Monthly and Bronze Elite plans include unlimited sessions, discounts, and perks. There are no contracts, so you can pause or cancel anytime.</p></div></div>
-      <div class="faq-item"><button class="faq-q">Can I walk in, or do I need to book?<span class="pl"></span></button><div class="faq-a"><p>Walk-ins are always welcome for single sessions, but booking ahead guarantees your preferred time — especially on weekends and before big events.</p></div></div>
+      <details class="faq-item"><summary class="faq-q">How should I prep for a spray tan?<span class="pl"></span></summary><div class="faq-a"><p>Exfoliate and shave 24 hours before, skip lotion and deodorant on the day, and wear loose, dark clothing. We'll walk you through everything when you arrive.</p></div></details>
+      <details class="faq-item"><summary class="faq-q">How long does a tan last?<span class="pl"></span></summary><div class="faq-a"><p>A custom airbrush tan lasts 7–10 days with proper aftercare. UV tans build gradually and last as long as you maintain regular sessions. We'll recommend a schedule for your skin.</p></div></details>
+      <details class="faq-item"><summary class="faq-q">Is tanning safe for my skin type?<span class="pl"></span></summary><div class="faq-a"><p>Absolutely. Every session starts with a skin-tone consultation, and our airbrush options are 100% UV-free. Our artists tailor intensity and formula to keep results healthy and natural.</p></div></details>
+      <details class="faq-item"><summary class="faq-q">Do you offer memberships?<span class="pl"></span></summary><div class="faq-a"><p>Yes — our Glow Monthly and Bronze Elite plans include unlimited sessions, discounts, and perks. There are no contracts, so you can pause or cancel anytime.</p></div></details>
+      <details class="faq-item"><summary class="faq-q">Can I walk in, or do I need to book?<span class="pl"></span></summary><div class="faq-a"><p>Walk-ins are always welcome for single sessions, but booking ahead guarantees your preferred time — especially on weekends and before big events.</p></div></details>
     </div>
   </div>
 </section>
@@ -565,16 +569,16 @@ a{color:inherit;text-decoration:none}
 <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
 
 <script>
-const navToggle=document.getElementById('navToggle'),navLinks=document.getElementById('navLinks');
-navToggle.addEventListener('click',()=>{const o=navLinks.classList.toggle('open');navToggle.setAttribute('aria-expanded',String(o));});
-navLinks.querySelectorAll('a').forEach(l=>l.addEventListener('click',()=>{navLinks.classList.remove('open');navToggle.setAttribute('aria-expanded','false');}));
+// Close the mobile menu after tapping a link (menu itself is pure CSS)
+const navCheck=document.getElementById('navCheck');
+document.querySelectorAll('.nav-links a').forEach(l=>l.addEventListener('click',()=>{if(navCheck)navCheck.checked=false;}));
 
 const form=document.getElementById('bookForm'),msg=document.getElementById('formMsg'),dateInput=document.getElementById('date');
 if(dateInput)dateInput.min=new Date().toISOString().split('T')[0];
 const SALON_EMAIL='hello@soletan.com'; // ← change to your salon's inbox
 form.addEventListener('submit',e=>{
   e.preventDefault();msg.className='form-msg';
-  const name=form.name.value.trim(),email=form.email.value.trim(),phone=form.phone.value.trim(),service=form.service.value,date=form.date.value,notes=form.notes.value.trim();
+  const el=form.elements,name=el['name'].value.trim(),email=el['email'].value.trim(),phone=el['phone'].value.trim(),service=el['service'].value,date=el['date'].value,notes=el['notes'].value.trim();
   const ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   if(!name||!ok||!service||!date){msg.textContent='Please add your name, a valid email, a service, and a date.';msg.classList.add('error');return;}
   const fd=new Date(date+'T00:00:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
@@ -590,13 +594,10 @@ if('IntersectionObserver'in window&&rev.length){
   rev.forEach(el=>io.observe(el));
 }else rev.forEach(el=>el.classList.add('visible'));
 
-// FAQ accordion
+// FAQ: close other items when one opens (native <details>, works without JS too)
 document.querySelectorAll('.faq-item').forEach(item=>{
-  const q=item.querySelector('.faq-q'),a=item.querySelector('.faq-a');
-  q.addEventListener('click',()=>{
-    const open=item.classList.contains('open');
-    document.querySelectorAll('.faq-item.open').forEach(o=>{o.classList.remove('open');o.querySelector('.faq-a').style.maxHeight=null;});
-    if(!open){item.classList.add('open');a.style.maxHeight=a.scrollHeight+'px';}
+  item.addEventListener('toggle',()=>{
+    if(item.open)document.querySelectorAll('.faq-item[open]').forEach(o=>{if(o!==item)o.open=false;});
   });
 });
 
