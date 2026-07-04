@@ -111,13 +111,68 @@ a{color:inherit;text-decoration:none}
 .section-alt{background:linear-gradient(180deg,var(--cream),var(--sand))}
 
 /* Reveal */
-.reveal{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
-.js .reveal{opacity:0;transform:translateY(30px)}
+.reveal{transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.js .reveal{opacity:0;transform:translateY(34px)}
+.js .reveal.rv-left{transform:translateX(-64px)}
+.js .reveal.rv-right{transform:translateX(64px)}
+.js .reveal.rv-zoom{transform:scale(.85)}
+.js .reveal.rv-tilt{transform:translateY(44px) rotate(-4deg)}
 .js .reveal.visible{opacity:1;transform:none}
+.js .price-card.featured.reveal.visible{transform:scale(1.04)}
 .reveal[data-delay="1"]{transition-delay:.09s}
 .reveal[data-delay="2"]{transition-delay:.18s}
 .reveal[data-delay="3"]{transition-delay:.27s}
-@media(prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none}.sun,.strip-track,.scroll-cue::after{animation:none}}
+
+/* Scroll progress + scroll-driven motion */
+.progress{position:fixed;top:0;left:0;width:100%;height:3px;z-index:300;background:var(--grad);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+@keyframes growX{to{transform:scaleX(1)}}
+@keyframes sunset{to{transform:translateY(52vh) scale(.6);opacity:.22}}
+@keyframes heroFade{to{opacity:0;transform:translateY(-70px)}}
+@keyframes driftUp{from{transform:translateY(44px)}to{transform:translateY(-12px)}}
+@keyframes bottleRise{from{transform:translateY(30px) rotate(4deg)}to{transform:translateY(-6px) rotate(-2deg)}}
+@keyframes wordSlide{from{transform:translateX(6%)}to{transform:translateX(-14%)}}
+@supports(animation-timeline:scroll()){
+  .progress{animation:growX linear both;animation-timeline:scroll(root)}
+  .sun{animation:sunset linear both;animation-timeline:scroll(root);animation-range:0 130vh}
+  .hero-inner{animation:heroFade linear both;animation-timeline:scroll(root);animation-range:18vh 105vh}
+  .tile{animation:driftUp linear both;animation-timeline:view();animation-range:entry 0% cover 55%}
+  .gallery .tile:nth-child(even){animation-range:entry 10% cover 70%}
+  .p-art .bottle{animation:bottleRise linear both;animation-timeline:view();animation-range:entry 0% cover 60%}
+  .word-track{animation:wordSlide linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+}
+@media(prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none}.sun,.strip-track,.scroll-cue::after,.hero-inner,.tile,.p-art .bottle,.word-track,.progress{animation:none!important}}
+
+/* Word strip (scroll-driven) */
+.word-strip{overflow:hidden;padding:56px 0 8px;background:var(--sand)}
+.word-track{display:block;white-space:nowrap;font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(3.4rem,9vw,7rem);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(201,123,60,.55)}
+.word-track b{font-weight:600;color:var(--bronze);-webkit-text-stroke:0}
+
+/* Products */
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.product{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-soft);border:1px solid var(--line-light);display:flex;flex-direction:column;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.product:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
+.p-art{position:relative;height:212px;display:grid;place-items:center;overflow:hidden}
+.pa-1{background:linear-gradient(150deg,#ffd98a,#ff7e5f)}
+.pa-2{background:linear-gradient(150deg,#f6cd72,#c97b3c)}
+.pa-3{background:linear-gradient(150deg,#ffe6b0,#ff5d73)}
+.pa-4{background:linear-gradient(150deg,#fbe9d4,#e8b24c)}
+.p-art::after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.55),transparent 70%);top:-46px;right:-36px}
+.bottle{position:relative;width:74px;height:132px;border-radius:16px 16px 20px 20px;background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(255,255,255,.5));box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85),0 18px 30px -12px rgba(70,30,5,.45);display:grid;place-items:center}
+.bottle .bcap{position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:30px;height:20px;border-radius:6px 6px 3px 3px;background:var(--ink)}
+.bottle .blbl{font-family:var(--serif);font-size:.7rem;letter-spacing:.14em;text-align:center;color:var(--bronze);font-weight:700;line-height:1.5}
+.b-jar{width:98px;height:84px;border-radius:18px}
+.b-jar .bcap{width:102px;height:16px;top:-14px;border-radius:9px}
+.b-can{width:64px;height:140px;border-radius:12px 12px 10px 10px}
+.b-can .bcap{width:26px;height:16px;top:-14px;border-radius:50% 50% 4px 4px}
+.b-tube{width:72px;height:118px;border-radius:8px 8px 24px 24px}
+.b-tube .bcap{width:36px;height:12px;top:-10px;border-radius:4px}
+.p-body{padding:24px 24px 26px;display:flex;flex-direction:column;flex:1}
+.product h3{font-size:1.18rem;margin-bottom:8px}
+.product .p-desc{color:var(--muted);font-size:.92rem;flex:1;margin-bottom:18px}
+.p-foot{display:flex;align-items:center;justify-content:space-between}
+.p-price{font-family:var(--serif);font-size:1.5rem;font-weight:600;color:var(--bronze)}
+.p-add{font-size:.85rem;font-weight:600;color:#fff;background:var(--ink);padding:10px 18px;border-radius:999px;transition:background .2s,transform .2s}
+.p-add:hover{background:var(--bronze);transform:translateY(-2px)}
 
 /* Cards */
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
@@ -267,7 +322,7 @@ a{color:inherit;text-decoration:none}
   .steps{grid-template-columns:1fr;gap:34px;max-width:420px;margin:0 auto}
   .steps.lined .step:not(:last-child)::after{display:none}
   .newsletter .nl-inner{grid-template-columns:1fr;gap:22px}
-  .cards{grid-template-columns:repeat(2,1fr)}
+  .cards,.products{grid-template-columns:repeat(2,1fr)}
   .pricing{grid-template-columns:1fr;max-width:480px;margin:0 auto}
   .price-card.featured{transform:none}.price-card.featured:hover{transform:translateY(-6px)}
   .feature,.book{grid-template-columns:1fr;gap:44px}
@@ -283,7 +338,7 @@ a{color:inherit;text-decoration:none}
   .nav-check:checked~.nav-links{display:flex}
   .nav-links li{width:100%}.nav-links a{display:block;padding:13px 0;width:100%}
   .nav-cta{display:inline-block;margin-top:8px}
-  .cards{grid-template-columns:1fr}
+  .cards,.products{grid-template-columns:1fr}
   .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:150px}
   .field-row{grid-template-columns:1fr}
   .footer-inner{grid-template-columns:1fr}
@@ -293,6 +348,7 @@ a{color:inherit;text-decoration:none}
 </style>
 </head>
 <body>
+<div class="progress" id="progress" aria-hidden="true"></div>
 <header class="site-header">
   <nav class="nav container">
     <a href="#top" class="brand">
@@ -303,6 +359,7 @@ a{color:inherit;text-decoration:none}
     <label for="navCheck" class="nav-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></label>
     <ul class="nav-links" id="navLinks">
       <li><a href="#services">Services</a></li>
+      <li><a href="#products">Products</a></li>
       <li><a href="#pricing">Pricing</a></li>
       <li><a href="#gallery">Studio</a></li>
       <li><a href="#reviews">Reviews</a></li>
@@ -388,12 +445,12 @@ a{color:inherit;text-decoration:none}
 
 <section class="section section-alt">
   <div class="container feature">
-    <div class="feature-art reveal">
+    <div class="feature-art reveal rv-left">
       <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
       <div class="glow"></div>
       <span class="cap">Bask in the warmth</span>
     </div>
-    <div class="reveal" data-delay="1">
+    <div class="reveal rv-right" data-delay="1">
       <p class="eyebrow">The Solé difference</p>
       <h2>A salon that treats your skin like art</h2>
       <p>We started with one belief: everyone deserves to feel radiant in their own skin. A decade later, thousands of glows later, that mission hasn't changed.</p>
@@ -405,6 +462,54 @@ a{color:inherit;text-decoration:none}
     </div>
   </div>
 </section>
+
+<section class="section" id="products">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Take the glow home</p>
+      <h2>Tanning products we swear by</h2>
+      <p>The same salon-grade formulas our artists use — bottled up so your glow never has to clock out.</p>
+    </div>
+    <div class="products">
+      <article class="product reveal">
+        <div class="p-art pa-1"><div class="bottle"><span class="bcap"></span><span class="blbl">SOLÉ<br />№1<br />OIL</span></div></div>
+        <div class="p-body">
+          <h3>Golden Hour Tan Oil</h3>
+          <p class="p-desc">Deep-bronzing dry oil with coconut and carrot extract. Accelerates color while it hydrates — never greasy.</p>
+          <div class="p-foot"><span class="p-price">$32</span><a class="p-add" href="#book">Add to bag</a></div>
+        </div>
+      </article>
+      <article class="product reveal" data-delay="1">
+        <div class="p-art pa-2"><div class="bottle b-jar"><span class="bcap"></span><span class="blbl">BRONZE<br />BUTTER</span></div></div>
+        <div class="p-body">
+          <h3>Bronze Body Butter</h3>
+          <p class="p-desc">Whipped shea and cocoa butter with a buildable bronzer. Melts in, locks moisture, and deepens your tan overnight.</p>
+          <div class="p-foot"><span class="p-price">$28</span><a class="p-add" href="#book">Add to bag</a></div>
+        </div>
+      </article>
+      <article class="product reveal" data-delay="2">
+        <div class="p-art pa-3"><div class="bottle b-can"><span class="bcap"></span><span class="blbl">GLOW<br />MOUSSE</span></div></div>
+        <div class="p-body">
+          <h3>Instant Glow Mousse</h3>
+          <p class="p-desc">Feather-light self-tan mousse that develops in one hour. Streak-free, transfer-resistant, zero orange — ever.</p>
+          <div class="p-foot"><span class="p-price">$36</span><a class="p-add" href="#book">Add to bag</a></div>
+        </div>
+      </article>
+      <article class="product reveal" data-delay="3">
+        <div class="p-art pa-4"><div class="bottle b-tube"><span class="bcap"></span><span class="blbl">AFTER<br />SUN</span></div></div>
+        <div class="p-body">
+          <h3>After-Sun Silk Lotion</h3>
+          <p class="p-desc">Aloe, vitamin E, and a whisper of shimmer. Soothes skin and stretches every tan days longer.</p>
+          <div class="p-foot"><span class="p-price">$24</span><a class="p-add" href="#book">Add to bag</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="word-strip" aria-hidden="true">
+  <span class="word-track">Sun-kissed · <b>Bronze</b> · Radiant · <b>Golden</b> · Sun-kissed · <b>Bronze</b> · Radiant · <b>Golden</b></span>
+</div>
 
 <section class="section" id="pricing">
   <div class="container">
@@ -420,7 +525,7 @@ a{color:inherit;text-decoration:none}
         <ul><li>One UV bed or spray session</li><li>Complimentary eye protection</li><li>Skin-tone consultation</li><li>Walk-ins welcome</li></ul>
         <a href="#book" class="btn btn-outline">Book a session</a>
       </article>
-      <article class="price-card featured reveal" data-delay="1">
+      <article class="price-card featured reveal rv-zoom" data-delay="1">
         <span class="badge">Most Popular</span>
         <h3>Glow Monthly</h3>
         <p class="price"><span>$</span>79<small>/month</small></p>
@@ -466,7 +571,7 @@ a{color:inherit;text-decoration:none}
         <p>“My spray tan looked natural for over a week and the staff actually cared about my skin. Nothing else compares.”</p>
         <div class="who"><span class="av">M</span><div><strong>Maya R.</strong><br /><small>Glow Monthly member</small></div></div>
       </article>
-      <article class="quote reveal" data-delay="1">
+      <article class="quote reveal rv-tilt" data-delay="1">
         <div class="stars">★★★★★</div>
         <p>“Walked in pale before a wedding, walked out glowing and confident. The color was flawless in every photo.”</p>
         <div class="who"><span class="av">J</span><div><strong>Jordan T.</strong><br /><small>Single session</small></div></div>
@@ -498,7 +603,7 @@ a{color:inherit;text-decoration:none}
 
 <section class="section section-alt">
   <div class="container">
-    <div class="newsletter reveal">
+    <div class="newsletter reveal rv-zoom">
       <div class="nl-inner">
         <div>
           <h2>Get 15% off your first visit</h2>
@@ -518,7 +623,7 @@ a{color:inherit;text-decoration:none}
 
 <section class="section" id="book">
   <div class="container book">
-    <div class="book-info reveal">
+    <div class="book-info reveal rv-left">
       <p class="eyebrow">Reserve your spot</p>
       <h2>Book your session</h2>
       <p>Fill in a few details and we'll confirm your appointment within the hour. Prefer to talk? Call <a href="tel:+15551234567">(555) 123-4567</a>.</p>
@@ -528,7 +633,7 @@ a{color:inherit;text-decoration:none}
         <li><span>Sunday</span><span>10:00 AM – 5:00 PM</span></li>
       </ul>
     </div>
-    <form class="book-form reveal" data-delay="1" id="bookForm" novalidate>
+    <form class="book-form reveal rv-right" data-delay="1" id="bookForm" novalidate>
       <div class="field"><label for="name">Full name</label><input id="name" name="name" type="text" placeholder="Alex Sun" required /></div>
       <div class="field-row">
         <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="you@email.com" required /></div>
@@ -612,14 +717,20 @@ nlForm.addEventListener('submit',e=>{
   } else nlMsg.textContent='Please enter a valid email address.';
 });
 
-// Back to top + active nav
+// Back to top + active nav + progress-bar fallback
 const toTop=document.getElementById('toTop');
 const sections=[...document.querySelectorAll('section[id]')];
 const links=[...document.querySelectorAll('.nav-links a')];
 const header=document.querySelector('.site-header');
+const progress=document.getElementById('progress');
+const nativeScrollAnim=CSS.supports('animation-timeline: scroll()');
 addEventListener('scroll',()=>{
   header.style.top=scrollY>40?'8px':'16px';
   toTop.classList.toggle('show',scrollY>600);
+  if(!nativeScrollAnim&&progress){
+    const d=document.documentElement,max=d.scrollHeight-d.clientHeight;
+    progress.style.transform=`scaleX(${max>0?scrollY/max:0})`;
+  }
   let cur='';
   for(const s of sections){if(scrollY>=s.offsetTop-120)cur=s.id;}
   links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+cur));
