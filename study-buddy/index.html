@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Study buddy</title>
+<meta name="claude:search" content="A student study app with a focus timer, a course pace planner, flashcards and a practice quiz built from notes you paste in. You set due dates and lessons left to see how many lessons a day to do, then drill terms. Bright tomato-red Pomodoro look, like a homework planner plus flashcard deck.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#160c0a);--ink:light-dark(#1d1412,#f6ece9);--red:#e2412a;--red2:light-dark(#fde8e4,#2c1511);--sun:#ffc93c;--mut:light-dark(#6b5a56,#bda9a4);--line:light-dark(#ecd9d4,#3a2420);--card:light-dark(#fff,#21130f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,6vw,48px)}h2{font-size:clamp(24px,4vw,32px);margin-bottom:6px}
+header{background:var(--red);color:#fff;padding:28px 16px 0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center;padding-bottom:32px}
+header p{margin:10px 0 0;font-size:17px;max-width:46ch;opacity:.95}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+nav a{color:#fff;background:#0002;padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:600}
+nav a:hover{background:#0004}
+.timer{background:#fff;color:#1d1412;border-radius:28px;padding:24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;box-shadow:0 18px 40px #0003}
+.ring{width:min(240px,42vw);aspect-ratio:1;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 clamp(32px,7vw,52px) Rubik,sans-serif}
+.ring small{position:absolute;bottom:24%;width:100%;text-align:center;font-weight:600;color:#a33}
+.modes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid transparent;cursor:pointer;background:var(--red);color:#fff}
+button.ghost{background:transparent;color:inherit;border-color:currentColor}
+button.on{background:var(--sun);color:#1d1412}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.timer .ghost{color:#1d1412}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.done{margin-top:12px;color:#6b5a56;font-size:15px}
+section{padding:48px 0;border-bottom:1px solid var(--line)}
+section:nth-of-type(even){background:var(--red2)}
+.sub{color:var(--mut);margin:0 0 20px;max-width:70ch}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px}
+input,textarea{font:16px Inter,sans-serif;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;width:100%}
+textarea{min-height:220px;resize:vertical}
+label{font-weight:600;font-size:14px;display:block;margin:10px 0 4px}
+.f3{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.3fr);gap:8px}
+.course{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.course h3{font-size:20px;display:flex;justify-content:space-between;gap:8px}
+.big{font:700 clamp(32px,5vw,44px) Rubik,sans-serif;color:var(--red)}
+.bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:var(--red)}
+.meta{color:var(--mut);font-size:14px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.meta button{min-height:36px;padding:0 10px;font-size:14px}
+.late{color:var(--red);font-weight:600}
+.card3d{perspective:1000px;min-height:240px;cursor:pointer;margin-bottom:12px}
+.flip{position:relative;width:100%;min-height:240px;transition:transform .45s;transform-style:preserve-3d}
+.flip.over{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;display:grid;place-items:center;padding:24px;text-align:center;font:500 clamp(20px,3vw,28px) Rubik,sans-serif}
+.front{background:var(--red);color:#fff}.back{background:var(--card);border:3px solid var(--red);transform:rotateY(180deg);font-family:Inter,sans-serif;font-size:19px}
+.hint{color:var(--mut);font-size:14px;margin-bottom:10px}
+.opts{display:grid;gap:8px;margin:14px 0}
+.opts button{background:var(--card);color:var(--ink);border-color:var(--line);text-align:start;padding:10px 14px;height:auto}
+.opts button.right{background:#1f9d55;color:#fff;border-color:#1f9d55}
+.opts button.wrong{background:var(--red);color:#fff;border-color:var(--red)}
+.q{font:500 clamp(20px,3vw,26px) Rubik,sans-serif;margin-top:8px}
+.score{font-weight:600}
+.empty{color:var(--mut);border:2px dashed var(--line);border-radius:16px;padding:24px;text-align:center}
+footer{padding:28px 16px;color:var(--mut);font-size:14px;text-align:center}
+@media(max-width:860px){header .wrap,.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.timer{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.timer .row,.modes{justify-content:center}.f3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.f3>:first-child{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.flip{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div>
+      <h1>Study buddy</h1>
+      <p>Get through your online coursework faster and actually know it: focus in timed blocks, plan a daily pace, then drill what you learned.</p>
+      <nav><a href="#plan">Pace planner</a><a href="#cards">Flashcards</a><a href="#quiz">Practice quiz</a></nav>
+    </div>
+    <div class="timer" aria-label="Focus timer">
+      <div class="ring">
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#fde8e4" stroke-width="9"/><circle id="arc" cx="50" cy="50" r="44" fill="none" stroke="#e2412a" stroke-width="9" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg>
+        <b id="clock">25:00</b><small id="phase">Focus</small>
+      </div>
+      <div>
+        <div class="modes" id="modes"></div>
+        <div class="row"><button id="go">Start</button><button class="ghost" id="reset">Reset</button></div>
+        <div class="done" id="doneTxt">0 focus blocks today</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="plan">
+  <div class="wrap grid2">
+    <div>
+      <h2>Pace planner</h2>
+      <p class="sub">Enter each course, how many lessons are left and when it's due. You'll see how many lessons a day keep you on track.</p>
+      <form id="cForm">
+        <div class="f3">
+          <div><label for="cName">Course</label><input id="cName" required placeholder="Biology"></div>
+          <div><label for="cLeft">Lessons left</label><input id="cLeft" type="number" min="0" required placeholder="24"></div>
+          <div><label for="cDue">Due date</label><input id="cDue" type="date" required></div>
+        </div>
+        <div class="row" style="margin-top:12px"><button type="submit">Add course</button></div>
+      </form>
+    </div>
+    <div id="courses"></div>
+  </div>
+</section>
+
+<section id="cards">
+  <div class="wrap grid2">
+    <div>
+      <h2>Flashcards</h2>
+      <p class="sub">Paste vocab from your notes, one per line, as <b>term - definition</b> (a colon or tab works too). These cards also feed the quiz.</p>
+      <label for="notes">Your notes</label>
+      <textarea id="notes" spellcheck="false"></textarea>
+      <div class="row" style="margin-top:10px"><button id="build">Make cards</button><button class="ghost" id="shuffle">Shuffle</button></div>
+    </div>
+    <div>
+      <div id="deck"></div>
+    </div>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="wrap">
+    <h2>Practice quiz</h2>
+    <p class="sub">Multiple choice from your cards. Get it wrong and the card comes back later, so you learn it before the real test.</p>
+    <div id="qBox" style="max-width:760px"></div>
+  </div>
+</section>
+
+<footer>Everything is saved in this browser only.</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=(k,d)=>{try{const v=localStorage.getItem('sb_'+k);return v?JSON.parse(v):d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem('sb_'+k,JSON.stringify(v))}catch(e){}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+
+/* ---------- timer ---------- */
+const modes=[['Focus',25],['Short break',5],['Long break',15]];
+let mi=0,total=25*60,left=total,tick=null;
+let stats=load('stats',{day:today(),n:0});if(stats.day!==today())stats={day:today(),n:0};
+const drawT=()=>{
+  $('#clock').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
+  $('#arc').setAttribute('stroke-dashoffset',276.5*(1-left/total));
+  $('#phase').textContent=modes[mi][0];
+  $('#doneTxt').textContent=stats.n+' focus block'+(stats.n===1?'':'s')+' today';
+  $('#modes').innerHTML=modes.map((m,i)=>`<button class="ghost ${i===mi?'on':''}" data-m="${i}">${m[0]} ${m[1]}m</button>`).join('');
+  document.title=tick?$('#clock').textContent+' · Study buddy':'Study buddy';
+};
+const beep=()=>{try{const a=new AudioContext(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.setValueAtTime(.2,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+1);o.start();o.stop(a.currentTime+1)}catch(e){}};
+const setMode=i=>{clearInterval(tick);tick=null;mi=i;total=left=modes[i][1]*60;$('#go').textContent='Start';drawT()};
+let endAt=0;
+$('#go').onclick=()=>{
+  if(tick){clearInterval(tick);tick=null;$('#go').textContent='Resume';drawT();return}
+  endAt=Date.now()+left*1000;$('#go').textContent='Pause';
+  tick=setInterval(()=>{left=Math.max(0,Math.round((endAt-Date.now())/1000));
+    if(left===0){beep();if(mi===0){stats.n++;save('stats',stats);setMode(stats.n%4===0?2:1)}else setMode(0);return}
+    drawT()},250);
+  drawT();
+};
+$('#reset').onclick=()=>setMode(mi);
+$('#modes').onclick=e=>{const b=e.target.closest('[data-m]');if(b)setMode(+b.dataset.m)};
+drawT();
+
+/* ---------- pace planner ---------- */
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let courses=load('courses',[
+  {id:1,name:'English 10',left:18,start:30,due:addDays(21)},
+  {id:2,name:'Algebra II',left:34,start:40,due:addDays(28)}
+]);
+const daysTo=due=>{const [y,m,d]=due.split('-').map(Number);const t=new Date();t.setHours(0,0,0,0);return Math.round((new Date(y,m-1,d)-t)/864e5)};
+const drawC=()=>{
+  save('courses',courses);
+  $('#courses').innerHTML=courses.length?courses.map(c=>{
+    const d=daysTo(c.due),per=c.left===0?0:d<=0?c.left:Math.ceil(c.left/d),pct=c.start?Math.round(100*(c.start-c.left)/c.start):0;
+    return `<div class="course"><h3><span>${esc(c.name)}</span><span class="big">${c.left===0?'Done':per+'/day'}</span></h3>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <div class="meta"><span>${c.left} lessons left · ${pct}% done</span><span class="${d<3?'late':''}">${d<0?Math.abs(d)+' days overdue':d===0?'Due today':d+' days left'}</span>
+    <button data-a="done" data-id="${c.id}">Finished one</button><button class="ghost" data-a="del" data-id="${c.id}">Remove</button></div></div>`}).join('')
+    +'<p class="hint">Example courses shown until you add your own.</p>'.repeat(courses.some(c=>c.id<3)?1:0)
+  :'<div class="empty">Add a course to see your daily pace.</div>';
+};
+$('#cForm').onsubmit=e=>{e.preventDefault();const n=+$('#cLeft').value;
+  courses.push({id:Date.now(),name:$('#cName').value.trim(),left:n,start:n,due:$('#cDue').value});
+  e.target.reset();drawC()};
+$('#courses').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const c=courses.find(x=>x.id==b.dataset.id);
+  if(b.dataset.a==='done'&&c.left>0)c.left--;if(b.dataset.a==='del')courses=courses.filter(x=>x!==c);drawC()};
+drawC();
+
+/* ---------- flashcards ---------- */
+const sample=`photosynthesis - process plants use to turn light, water and CO2 into glucose and oxygen
+mitochondria - organelle that releases energy from food through cellular respiration
+osmosis - movement of water across a membrane from low to high solute concentration
+enzyme - protein that speeds up a chemical reaction
+allele - one of the different forms of a gene
+homeostasis - keeping stable internal conditions in an organism`;
+$('#notes').value=load('notes',sample);
+let cards=[],ci=0;
+const parse=t=>t.split('\n').map(l=>l.match(/^\s*(.+?)\s*(?: - | – | — |:|\t)\s*(.+)$/)).filter(Boolean).map(m=>({t:m[1],d:m[2]}));
+const drawD=()=>{
+  if(!cards.length){$('#deck').innerHTML='<div class="empty">No cards yet. Put one term per line with a dash between term and definition.</div>';return}
+  const c=cards[ci];
+  $('#deck').innerHTML=`<div class="hint">Card ${ci+1} of ${cards.length}. Click it or press Space to flip.</div>
+  <div class="card3d" id="flipCard" tabindex="0" role="button" aria-label="Flip card"><div class="flip"><div class="face front">${esc(c.t)}</div><div class="face back">${esc(c.d)}</div></div></div>
+  <div class="row"><button class="ghost" id="prev">Previous</button><button id="next">Next</button></div>`;
+};
+const build=()=>{save('notes',$('#notes').value);cards=parse($('#notes').value);ci=0;drawD();newQuiz()};
+$('#build').onclick=build;
+$('#shuffle').onclick=()=>{cards.sort(()=>Math.random()-.5);ci=0;drawD()};
+$('#deck').onclick=e=>{
+  if(e.target.id==='prev'){ci=(ci-1+cards.length)%cards.length;drawD()}
+  else if(e.target.id==='next'){ci=(ci+1)%cards.length;drawD()}
+  else if(e.target.closest('#flipCard'))$('#flipCard .flip').classList.toggle('over');
+};
+document.addEventListener('keydown',e=>{
+  if(!cards.length||['INPUT','TEXTAREA'].includes(document.activeElement.tagName))return;
+  const r=$('#deck').getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+  if(e.key===' '){e.preventDefault();$('#flipCard .flip').classList.toggle('over')}
+  if(e.key==='ArrowRight'){ci=(ci+1)%cards.length;drawD()}
+  if(e.key==='ArrowLeft'){ci=(ci-1+cards.length)%cards.length;drawD()}
+});
+
+/* ---------- quiz ---------- */
+let queue=[],cur=null,right=0,tries=0;
+const newQuiz=()=>{queue=cards.map((_,i)=>i).sort(()=>Math.random()-.5);right=0;tries=0;nextQ()};
+const nextQ=()=>{
+  if(cards.length<4){$('#qBox').innerHTML='<div class="empty">Make at least 4 flashcards to start a quiz.</div>';return}
+  if(!queue.length){$('#qBox').innerHTML=`<div class="course"><h3>Quiz done</h3><p>You got <b>${right}</b> of ${tries} answers right on the first go${tries?` (${Math.round(100*right/tries)}%)`:''}.</p><button id="again">Go again</button></div>`;return}
+  cur=queue.shift();
+  const wrong=cards.map((_,i)=>i).filter(i=>i!==cur).sort(()=>Math.random()-.5).slice(0,3);
+  const opts=[cur,...wrong].sort(()=>Math.random()-.5);
+  $('#qBox').innerHTML=`<div class="meta"><span class="score">${right} right</span><span>${queue.length+1} to go</span></div>
+  <div class="q">Which definition matches “${esc(cards[cur].t)}”?</div>
+  <div class="opts">${opts.map(i=>`<button data-o="${i}">${esc(cards[i].d)}</button>`).join('')}</div><div id="fb"></div>`;
+};
+$('#qBox').onclick=e=>{
+  if(e.target.id==='again')return newQuiz();
+  if(e.target.id==='nq')return nextQ();
+  const b=e.target.closest('[data-o]');if(!b||$('#qBox .opts').dataset.done)return;
+  $('#qBox .opts').dataset.done=1;tries++;
+  const ok=+b.dataset.o===cur;
+  $('#qBox').querySelector(`[data-o="${cur}"]`).classList.add('right');
+  if(ok)right++;else{b.classList.add('wrong');queue.splice(Math.min(2,queue.length),0,cur)}
+  $('#fb').innerHTML=`<p>${ok?'Correct.':'Not quite. This card will come back in a moment.'}</p><button id="nq">Next question</button>`;
+};
+build();
+}
+</script>
+</body>
+</html>
